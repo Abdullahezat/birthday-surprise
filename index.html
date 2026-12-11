@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Universe Made for You</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- EmailJS SDK (Lightweight client-side email delivery) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <canvas id="universe-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Floating Music Controller -->
+  <div id="music-player" class="music-player hidden" role="region" aria-label="Background music player">
+    <button id="music-toggle" class="music-btn" aria-label="Play or pause music">
+      <span class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="music-status-text">Play Music</span>
+    </button>
+    <input
+      type="range"
+      id="music-volume"
+      class="volume-slider"
+      min="0"
+      max="1"
+      step="0.05"
+      value="0.6"
+      aria-label="Music volume"
+    />
+    <div id="autoplay-prompt" class="autoplay-toast hidden">
+      Tap to start our song ✨
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: SECRET LOGIN SCREEN
+       ========================================================= -->
+  <section id="login-stage" class="stage active" aria-label="Secret entrance">
+    <div class="glass-card login-card" id="login-card">
+      <div class="constellation-badge" aria-hidden="true">❤️</div>
+      <p class="whisper-text">
+        " في كل مكان اتولدت قصه بس قصتنا غير اي قصه"
+      </p>
+      <h1 class="serif-title">كل دنيتي</h1>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="input-group">
+          <label for="secret-input" class="sr-only">Enter our secret password</label>
+          <input
+            type="password"
+            id="secret-input"
+            class="romantic-input"
+            placeholder="اجمل تاريخ اتعمل عشانا.."
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary unlock-btn">
+          <span>ادخلي برجلك اليمين</span>
+          <span class="btn-icon" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p id="login-error" class="error-text" role="alert" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: INTERACTIVE ENVELOPE EXPERIENCE
+       ========================================================= -->
+  <section id="envelope-stage" class="stage hidden" aria-label="Love letter envelope">
+    <div class="envelope-scene">
+      <p class="scene-lead"> شخص حبك من كل قلبو... </p>
+
+      <div
+        id="envelope-wrapper"
+        class="envelope-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="Open your letter"
+      >
+        <div class="envelope-back"></div>
+
+        <!-- Rising Letter -->
+        <article class="envelope-letter" id="envelope-letter">
+          <span class="letter-tag">For Your Eyes Only</span>
+          <h2 class="serif-subtitle">Happy Birthday, <span class="her-name-slot">My Love</span></h2>
+          <p class="letter-preview">
+            كل سنه وانتي طيبه ياروحي وعقبال مليون سنه وانتي جنبي
+          </p>
+          <button type="button" id="enter-universe-btn" class="btn-primary enter-btn">
+            Enter my little universe ✨
+          </button>
+        </article>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Wax Seal -->
+        <div class="wax-seal" id="wax-seal" aria-hidden="true">
+          <span>♥</span>
+        </div>
+
+        <div class="sparkle-burst" id="sparkle-burst" aria-hidden="true"></div>
+      </div>
+
+      <p class="tap-hint" id="envelope-hint">Open your letter</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: MAIN BIRTHDAY UNIVERSE
+       ========================================================= -->
+  <main id="main-universe" class="main-universe hidden">
+    <!-- Floating Navigation Dots -->
+    <nav class="side-nav" aria-label="Story chapters">
+      <a href="#hero" class="nav-dot active" data-tooltip="Beginning" aria-label="Beginning"></a>
+      <a href="#letter-section" class="nav-dot" data-tooltip="Love Letter" aria-label="Love Letter"></a>
+      <a href="#counter-section" class="nav-dot" data-tooltip="Our Time" aria-label="Our Time"></a>
+      <a href="#milestone-section" class="nav-dot" data-tooltip="Three Words" aria-label="Three Words"></a>
+      <a href="#gallery-section" class="nav-dot" data-tooltip="Memories" aria-label="Memories"></a>
+      <a href="#moments-section" class="nav-dot" data-tooltip="Little Things" aria-label="Little Things"></a>
+      <a href="#message-section" class="nav-dot" data-tooltip="Write to Me" aria-label="Write to Me"></a>
+      <a href="#finale-section" class="nav-dot" data-tooltip="One Last Thing" aria-label="One Last Thing"></a>
+    </nav>
+
+    <!-- Chapter 1: Hero Section -->
+    <header id="hero" class="section hero-section">
+      <div class="parallax-layer" data-depth="0.15">
+        <span class="eyebrow">A Little Universe Made for You</span>
+        <h1 class="hero-headline">
+          Happy Birthday,<br />
+          <span class="her-name-highlight her-name-slot">My Love</span>
+        </h1>
+        <p class="hero-subtitle">
+          وسط مليارات النجوم اللي مالية السما، إنتِ النور الوحيد اللي قلبي عارف إنه هيوصّله لبيته. ❤️
+        </p>
+        <a href="#letter-section" class="scroll-cue" aria-label="Scroll to love letter">
+          <span>Begin the story</span>
+          <div class="scroll-line"></div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Chapter 2: Animated Love Letter -->
+    <section id="letter-section" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="chapter-num">Chapter I</span>
+          <h2 class="section-title">كلام طالع من قلبي ليكي</h2>
+        </div>
+
+        <div class="letter-paper glass-card">
+          <div class="letter-glow" aria-hidden="true"></div>
+          <p class="letter-salutation">يا بنوووتي 🫣,</p>
+          <div class="typewriter-container" aria-live="polite">
+            <span id="typewriter-output"></span><span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+          <div class="letter-footer">
+            <p class="letter-signoff">Forever yours,<br /><strong class="my-name-slot">Me</strong></p>
+            <button type="button" id="replay-letter-btn" class="btn-ghost">
+              ↺ Read it again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Relationship Time Counter -->
+    <section id="counter-section" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="chapter-num">Chapter II</span>
+          <h2 class="section-title">كل ثانية بقضيها معاكي بتبقى ذكرى نفسي الزمن يوقف عندها، وتفضل معايا للأبد. ❤️</h2>
+        </div>
+
+        <div class="counter-card glass-card">
+          <p class="counter-caption">بقالنا وقت بنكتب حكايتنا سوا، ولسه أجمل فصولها جاية.</p>
+          <div class="counter-grid" role="timer" aria-live="off">
+            <div class="counter-unit">
+              <span class="counter-number" id="count-days">000</span>
+              <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-number" id="count-hours">00</span>
+              <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-number" id="count-minutes">00</span>
+              <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-number" id="count-seconds">00</span>
+              <span class="counter-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: The Day I Said "I Love You" -->
+    <section id="milestone-section" class="section reveal-section">
+      <div class="container">
+        <div class="milestone-sanctuary">
+          <div class="timeline-thread" aria-hidden="true"></div>
+          <span class="chapter-num">Chapter III</span>
+          <h2 class="section-title">اليوم اللي تلات كلمات فيه خلّوا لحكايتنا معنى تاني... بحبك</h2>
+
+          <div class="date-medallion" id="date-medallion">
+            <div class="orbit-hearts" aria-hidden="true">
+              <span>♥</span><span>♥</span><span>♥</span>
+            </div>
+            <time id="love-date-display" class="medallion-date">JULY 22, 2025</time>
+            <span class="medallion-tag">"I Love You"</span>
+          </div>
+
+          <p class="milestone-story" id="love-date-story">
+            حسيت إن الزمن وقف في اللحظة اللي قولتلك فيها بحبك.. ولما بصيت في عينيكي، عرفت إن قلبي أخيرًا لقى المكان اللي ينتمي ليه، لقى بيته اللي مش عايز يخرج منه أبدًا.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Our Memories Gallery -->
+    <section id="gallery-section" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="chapter-num">Chapter IV</span>
+          <h2 class="section-title">Fragments of Our Forever</h2>
+          <p class="section-desc">Tap any photograph to relive the story behind it.</p>
+        </div>
+
+        <div id="scrapbook-gallery" class="scrapbook-grid">
+          <!-- Dynamically populated from script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Interactive Love Moments -->
+    <section id="moments-section" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="chapter-num">Chapter V</span>
+          <h2 class="section-title">Little Things I Love About You</h2>
+          <p class="section-desc">Tap each card to uncover a secret reason you own my heart.</p>
+        </div>
+
+        <div id="moments-grid" class="moments-grid">
+          <!-- Dynamically populated from script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: A Message From Her to Me -->
+    <section id="message-section" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="chapter-num">Chapter VI</span>
+          <h2 class="section-title">Leave a Note in My Heart</h2>
+        </div>
+
+        <div class="message-card glass-card">
+          <form id="her-message-form" class="romantic-form" novalidate>
+            <div class="form-row">
+              <label for="sender-name" class="field-label">Your Name (Optional)</label>
+              <input
+                type="text"
+                id="sender-name"
+                name="sender_name"
+                class="romantic-input"
+                placeholder="Your sweet name..."
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="her-message-text" class="field-label">Your Message</label>
+              <textarea
+                id="her-message-text"
+                name="message"
+                class="romantic-textarea"
+                rows="5"
+                placeholder="If your heart has something to say, leave it here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" id="send-message-btn" class="btn-primary submit-btn">
+              <span>Send Message to My Heart</span>
+              <span aria-hidden="true">💌</span>
+            </button>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 8: Creative Final Surprise -->
+    <footer id="finale-section" class="section finale-section reveal-section">
+      <div class="container finale-container">
+        <button type="button" class="btn-primary" id="lastBtn">One last thing...</button>
+        <button type="button" class="heart-final hidden" id="bigHeart" aria-label="Tap the heart">♥</button>
+        <p class="finale-hint hidden" id="tapHint"></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Memory details">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close gallery">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav prev" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-details">
+        <h3 id="lightbox-caption" class="serif-subtitle"></h3>
+        <p id="lightbox-story"></p>
+      </div>
+    </div>
+    <button type="button" id="lightbox-next" class="lightbox-nav next" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <!-- Final Surprise Screen (shown after tapping the heart 5 times) -->
+  <div class="ending" id="ending" hidden><p class="serif-subtitle" id="endText"></p></div>
+
+  <script src="mine.js"></script>
+</body>
+</html>
