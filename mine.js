@@ -91,7 +91,8 @@ const UNIVERSE_CONFIG = {
     publicKey: "SAQxD8XcoSpIzdijZ",
     serviceId: "service_z9hzial",
     templateId: "template_s7grfsu",
-    recipientEmail: "abdullahezat71@gmail.com"
+    recipientEmail: "abdullahezat71@gmail.com",
+    faloultyEmail: "aseif9482@gmail.com"
   }
 };
 
@@ -626,9 +627,10 @@ function initMessageForm() {
   const nameInput = document.getElementById("sender-name");
   const msgInput = document.getElementById("her-message-text");
   const submitBtn = document.getElementById("send-message-btn");
+  const faloultyBtn = document.getElementById("send-faloulty-btn");
   const feedback = document.getElementById("form-feedback");
 
-  const { publicKey, serviceId, templateId, recipientEmail } = UNIVERSE_CONFIG.emailJS;
+  const { publicKey, serviceId, templateId, recipientEmail, faloultyEmail } = UNIVERSE_CONFIG.emailJS;
   const isEmailJSConfigured =
     window.emailjs &&
     publicKey !== "YOUR_EMAILJS_PUBLIC_KEY" &&
@@ -641,8 +643,7 @@ function initMessageForm() {
 
   let isSubmitting = false;
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  async function sendMessage(targetEmail, activeBtn) {
     if (isSubmitting) return;
 
     const messageText = msgInput.value.trim();
@@ -656,33 +657,43 @@ function initMessageForm() {
 
     isSubmitting = true;
     submitBtn.disabled = true;
+    faloultyBtn.disabled = true;
     feedback.textContent = "Sending your words across our universe...";
 
     if (isEmailJSConfigured) {
       try {
         await emailjs.send(serviceId, templateId, {
-          to_email: recipientEmail,
+          to_email: targetEmail,
           from_name: senderName,
           message: messageText
         });
 
-        feedback.textContent = "Your message has landed safely in my heart. Thank you, my love ♥";
+        feedback.textContent = "Your message has landed safely. Thank you, my love ♥";
         form.reset();
       } catch (err) {
         feedback.textContent = "Something interrupted the stars. Please try sending once more ♥";
-        isSubmitting = false;
-        submitBtn.disabled = false;
       }
     } else {
-      // Fallback: Opens default mail app pre-addressed to abdullahezat71@gmail.com
+      // Fallback: Opens default mail app pre-addressed to the chosen recipient
       const subject = encodeURIComponent(`A Birthday Note from ${senderName} ♥`);
       const body = encodeURIComponent(messageText);
-      window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
       feedback.textContent =
-        "Opening your email app so your note reaches me directly ♥";
-      isSubmitting = false;
-      submitBtn.disabled = false;
+        "Opening your email app so your note reaches them directly ♥";
     }
+
+    isSubmitting = false;
+    submitBtn.disabled = false;
+    faloultyBtn.disabled = false;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendMessage(recipientEmail, submitBtn);
+  });
+
+  faloultyBtn.addEventListener("click", () => {
+    sendMessage(faloultyEmail, faloultyBtn);
   });
 }
 
